@@ -11,6 +11,8 @@ on:
   #    - master
 #  schedule:
 #    - cron: 0 8 * * 5
+  watch:
+    types: [started]
 
 jobs:
   build:
@@ -30,7 +32,7 @@ jobs:
         pkg-config zlib1g-dev libgmp3-dev libmpc-dev libmpfr-dev libncurses5-dev libltdl-dev wget
     - name: Clone source code
       run: |
-        git clone --depth=1 https://github.com/marchmin/padavan-4.4-kvr /opt/rt-n56u
+        git clone --depth=1 https://github.com/marchmin/padavan-4.4-kvr.git /opt/rt-n56u
         cd /opt/rt-n56u/toolchain-mipsel
         sh dl_toolchain.sh
         mkdir -p /opt/images/
